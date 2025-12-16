@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript Day 10</title>
+</head>
+<body>
+    <script>
+    // Task 1
+    const employees = [
+       {
+        name: "Alice Johnson",
+        age: 30,
+        position: "Software Engineer"
+       },
+       {
+        name: "Bob Smith",
+        age: 45,
+        position: "Project Manager"
+       },
+       {
+        name: "Charlie Brown",
+        age: 28,
+        position: "UX Designer"
+       }
+    ];
+    console.log(employees);
+    </script>
+
+
+    <!-- Task 2 -->
+    <div class="product-container" id="product-container"></div>
+    <script>
+        const api_url = 'https://fakestoreapi.com/products';        
+        const productContainer = document.getElementById('product-container');
+        async function getProducts(url){
+            try {
+                const response = await fetch(url);
+            if (!response.ok) {
+                throw new Error(`HTTP error! status: ${response.status}`);
+            }
+            const products = await response.json(); 
+            console.log(products); 
+            displayProducts(products); 
+            } catch (error) {
+            console.error('Error fetching products:', error);
+            productContainer.innerHTML = '<p>Failed to load products. Please try again later.</p>';
+            }
+        }
+        function displayProducts(products) {
+    let productsHtml = '';
+
+    products.forEach(product => {
+        productsHtml += `
+            <div class="product-card">
+                <img src="${product.image}" alt="${product.title}" class="product-image">
+                <h2 class="product-title">${product.title}</h2>
+                <p class="product-category">${product.category}</p>
+                <p class="product-price">$${product.price.toFixed(2)}</p>
+            </div>
+        `;
+    });
+    productContainer.innerHTML = productsHtml;
+    }
+    getProducts(api_url);
+    
+    </script>
+
+    <!-- Task 3 -->
+     <script>
+        const people = [
+            { name: 'Alice', age: 30 },
+            { name: 'Bob', age: 25 },
+            { name: 'Charlie', age: 35 },
+            { name: 'David', age: 28 }
+        ];
+        function sortPeopleByAge(arr){
+            arr.sort((a,b)=> a.age - b.age);
+            return arr;
+        }
+        const sortedPeople = sortPeopleByAge(people);
+        console.log(sortedPeople);
+     </script>
+
+     <!-- Task 4 -->
+      <script>
+        const studs = [
+            {name:'Alice', grade:'A'},
+            {name:'Bob', grade:'B'},
+            {name:'David', grade:'A'}
+        ];
+        let stud = studs.filter(studs => studs.grade == 'A');
+        console.log(stud);
+      </script>
+
+      <!-- Task 5 -->
+
+    <script>
+        const products = [
+            { id: 1, name: 'Laptop', price: 999 },
+            { id: 2, name: 'Smartphone', price: 499 },
+            { id: 3, name: 'Headphones', price: 149 },
+            { id: 4, name: 'Laptop', price: 1200 }
+        ];
+        let product = products.find(products => products.name == 'Smartphone');
+        console.log(product);
+    </script>
+
+        <!-- Task 6 -->
+         <script>
+            const peoples = [
+                { name: 'Alice', age: 30 },
+                { name: 'Bob', age: 25 },
+                { name: 'Charlie', age: 35 },
+                { name: 'David', age: 28 }
+            ];
+            const namesArray = people.map(person => person.name);
+            console.log(namesArray);
+
+         </script>
+
+         <!-- Task 7 -->
+          <script>
+              const peopleid = [
+                { name: 'Alice', age: 30 },
+                { name: 'Bob', age: 25 },
+                { name: 'Charlie', age: 35 },
+                { name: 'David', age: 28 }
+            ];
+            const targetName = 'Bob';
+            const modifiedAge = 30;
+            const peopleidchanged = peopleid.find(person => person.name == targetName);
+            if (peopleidchanged){
+                peopleidchanged.age= modifiedAge;
+            }
+            console.log(peopleid);
+          </script>
+
+          <!-- Task 8 -->
+           <script>
+            const participants = [
+                { name: 'Alice', age: 30, status: 'active' },
+                { name: 'Bob', age: 25, status: 'inactive' },
+                { name: 'Charlie', age: 35, status: 'active' },
+                { name: 'David', age: 28, status: 'active' },
+                { name: 'Eve', age: 22, status: 'inactive' }
+            ];
+            const activeParticipantCount = participants.filter(person => {
+                return person.status === 'active';
+            }).length;
+            console.log(`The number of active participants : ${activeParticipantCount}`);
+
+           </script>
+
+           <!-- Task 9 -->
+            <script>
+                const productbrand = [
+                    { id: 1, type: 'laptop', brand: 'Dell', price: 999, inStock: true },
+                    { id: 2, type: 'smartphone', brand: 'Apple', price: 499, inStock: false },
+                    { id: 3, type: 'laptop', brand: 'Apple', price: 1200, inStock: true },
+                    { id: 4, type: 'monitor', brand: 'Dell', price: 250, inStock: true },
+                    { id: 5, type: 'keyboard', brand: 'Logitech', price: 75, inStock: true }
+                ];
+                function searchObjectsDynamically(array, criteria) {
+                const criteriaKeys = Object.keys(criteria);
+                return array.filter(item => {
+                    return criteriaKeys.every(key => {
+                        return item[key] === criteria[key];
+                         });
+                    });
+                }    
+                const searchCriteria1 = { brand: 'Dell' };
+                const results1 = searchObjectsDynamically(productbrand, searchCriteria1);
+                console.log('Search for Dell:', results1);
+
+                const searchCriteria2 = { type: 'laptop', inStock: true };
+                const results2 = searchObjectsDynamically(productbrand, searchCriteria2);
+                console.log('Search for In-Stock Laptops:', results2);
+            </script>
+
+          <!-- Task 10 -->
+           <script>
+            const productbrands = [
+                    {type: 'laptop', brand: 'Dell', price: 999 },
+                    {type: 'smartphone', brand: 'Apple', price: 499 },
+                    {type: 'laptop', brand: 'Apple', price: 1200},
+                    {type: 'monitor', brand: 'Dell', price: 250},
+                    {type: 'smartphone', brand: 'samsung', price: 75}
+                ];
+            function groupObjectsByProperty(array, key) {
+                return array.reduce((accumulator, currentItem) => {
+                const groupValue = currentItem[key];
+                if (!accumulator[groupValue]) {
+                    accumulator[groupValue] = [];
+                }
+                accumulator[groupValue].push(currentItem);
+                return accumulator;
+                },{});
+            }
+            const groupedproductbrands = groupObjectsByProperty(productbrands, 'type');
+            console.log(groupedproductbrands);
+
+           </script>
+
+           
+            <!-- Task 11 -->
+             <script>
+                const inventory = [
+                    { id: 1, name: 'Laptop', price: 999 },
+                    { id: 2, name: 'Smartphone', price: 499 },
+                    { id: 3, name: 'Headphones', price: 149 },
+                    { id: 4, name: 'Monitor', price: 250 }
+                ];
+                const nameToRemove = "Headphones";
+                const updatedInventory = inventory.filter (item =>{
+                    return item.name !== nameToRemove;
+                });
+                console.log(updatedInventory);
+             </script>
+
+             <!-- Task 12 -->
+              <script>
+                const students = [
+                    {name:'Alice', age:30},
+                    {name:'Bob', age:28}
+                ];
+                const newItem = {name:'David', age:29};
+                const newItem1 = {name:'Joy', age:25};
+                students.push(newItem, newItem1);
+                console.log(students);
+              </script>
+
+              <!-- Task 13 -->
+              <script>
+                const array1 = [
+                    {name:'Alice', grade:'A1'},
+                    {name:'Bob', grade:'B'}
+                ];
+                const array2 = [
+                    {name:'David', grade:'A'},
+                    {name:'Joy', grade:'B1'}
+                ];
+                const mergedArray = [...array1, ...array2];
+                console.log(mergedArray);
+              </script>
+
+              <!-- Task 14 -->
+               <script>
+                const originalArray = [
+                    { id: 1, name: 'Laptop', price: 999 },
+                    { id: 2, name: 'Smartphone', price: 499 },
+                    { id: 3, name: 'Headphones', price: 149 },
+                    { id: 4, name: 'Monitor', price: 250 }
+                ];
+                const clonedArray = JSON.parse(JSON.stringify(originalArray));
+                clonedArray[2].price = '699';
+                clonedArray[1].name = 'Watch';
+                console.log('Cloned Array: ', clonedArray);
+                console.log('Original Array: ', originalArray);
+               </script>
+
+               <!-- Task 15 -->
+                <script>
+                   const inventory1 = [
+                        { id: 1, name: 'Laptop', stock: 50 },
+                        { id: 2, name: 'Smartphone', stock: 120 },
+                        { id: 3, name: 'Headphones', stock: 300 },
+                        { id: 4, name: 'Monitor', stock: 75 }
+                    ]; 
+                    function calculateTotalStock(inventory1Array) {
+                        const totalStock = inventory1Array.reduce((accumulator, currentItem) => {
+                            return accumulator + currentItem.stock;
+                        }, 0)
+                        return totalStock;
+                    }
+                const total = calculateTotalStock(inventory1);
+                console.log(`The total stock items is: ${total}`);
+                </script>
+
+
+
+
+
+</body>
+</html>
